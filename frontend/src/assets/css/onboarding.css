@@ -1,3 +1,7 @@
+html:has(.sr-onboarding),
+body:has(.sr-onboarding) {
+  overflow: hidden !important;
+}
 .sr-onboarding {
   position: fixed;
   z-index: 1500;
@@ -8,8 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   padding: clamp(16px, 3.2vh, 44px) clamp(20px, 7vw, 90px) clamp(18px, 3.5vh, 32px);
   color: #f5f5f7;
   background: #0f0f10;
