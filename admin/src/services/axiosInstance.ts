@@ -3,6 +3,24 @@ import env from '@/config/env.config'
 
 const axiosInstance = axios.create({ baseURL: env.API_HOST, timeout: 30_000 })
 
+// Send the access token from localStorage as a header so authenticated
+// requests work even when browser cookie restrictions block Set-Cookie
+// (e.g. inside the preview iframe).
+axiosInstance.interceptors.request.use((config) => {
+  try {
+    const stored = localStorage.getItem('bc-be-user')
+    if (stored) {
+      const user = JSON.parse(stored)
+      if (user?.accessToken) {
+        config.headers[env.X_ACCESS_TOKEN] = user.accessToken
+      }
+    }
+  } catch {
+    // ignore parse errors
+  }
+  return config
+})
+
 axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {

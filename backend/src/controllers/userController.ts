@@ -824,8 +824,13 @@ export const signin = async (req: Request, res: Response) => {
 
       //
       // On web, we return the token in a httpOnly, signed, secure and strict sameSite cookie.
+      // The token is also included in the response body as accessToken so that
+      // clients behind third-party cookie restrictions (preview iframes) can
+      // store and send it via the X-Access-Token header.
       //
       const cookieName = authHelper.getAuthCookieName(req)
+
+      loggedUser.accessToken = token
 
       res
         .clearCookie(cookieName)
@@ -945,8 +950,13 @@ export const socialSignin = async (req: Request, res: Response) => {
 
     //
     // On web, we return the token in a httpOnly, signed, secure and strict sameSite cookie.
+    // The token is also included in the response body as accessToken so that
+    // clients behind third-party cookie restrictions (preview iframes) can
+    // store and send it via the X-Access-Token header.
     //
     const cookieName = authHelper.getAuthCookieName(req)
+
+    loggedUser.accessToken = token
 
     res
       .clearCookie(cookieName)

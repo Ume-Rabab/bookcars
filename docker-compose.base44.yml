@@ -52,6 +52,8 @@ services:
       # Redis is optional: point at a closed port so the client stays lazy.
       BC_REDIS_URL: "redis://127.0.0.1:6399"
       BC_AUTH_COOKIE_DOMAIN: ""
+      BC_COOKIE_SAMESITE: "none"
+      BC_COOKIE_SECURE: "true"
       BC_ADMIN_HOST: "https://3001-${BASE44_PUBLIC_HOST_SUFFIX}"
       BC_FRONTEND_HOST: "https://3000-${BASE44_PUBLIC_HOST_SUFFIX}"
       BC_BASE_CURRENCY: "PKR"

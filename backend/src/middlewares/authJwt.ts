@@ -34,6 +34,12 @@ const verifyToken = async (req: Request, res: Response, next: NextFunction) => {
     token = req.headers[env.X_ACCESS_TOKEN] as string // mobile app and unit tests
   }
 
+  // Fallback: check the X-Access-Token header when cookies are unavailable
+  // (e.g. third-party cookie restrictions in the preview iframe).
+  if (!token) {
+    token = req.headers[env.X_ACCESS_TOKEN] as string
+  }
+
   if (!token) {
     res.status(403).send({ message: 'No token provided!' })
     return
@@ -79,6 +85,11 @@ const verifyTokenOptional = async (req: Request, res: Response, next: NextFuncti
   } else if (isFrontend) {
     token = req.signedCookies[env.FRONTEND_AUTH_COOKIE_NAME] as string
   } else {
+    token = req.headers[env.X_ACCESS_TOKEN] as string
+  }
+
+  // Fallback: check the X-Access-Token header when cookies are unavailable
+  if (!token) {
     token = req.headers[env.X_ACCESS_TOKEN] as string
   }
 

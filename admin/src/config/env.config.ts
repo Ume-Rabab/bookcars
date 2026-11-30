@@ -102,6 +102,7 @@ const env = {
   RECAPTCHA_ENABLED: (import.meta.env.VITE_BC_RECAPTCHA_ENABLED && import.meta.env.VITE_BC_RECAPTCHA_ENABLED.toLowerCase()) === 'true',
   RECAPTCHA_SITE_KEY: String(import.meta.env.VITE_BC_RECAPTCHA_SITE_KEY),
   PASSWORD_MIN_LENGTH: 6,
+  X_ACCESS_TOKEN: 'x-access-token',
 }
 
 export default env
