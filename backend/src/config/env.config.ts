@@ -201,9 +201,9 @@ export const AUTH_COOKIE_DOMAIN = __env__('BC_AUTH_COOKIE_DOMAIN', false, '')
  */
 export const COOKIE_OPTIONS: CookieOptions = {
   httpOnly: true,
-  secure: HTTPS,
+  secure: __env__('BC_COOKIE_SECURE', false, HTTPS ? 'true' : 'false') === 'true',
   signed: true,
-  sameSite: 'strict',
+  sameSite: __env__('BC_COOKIE_SAMESITE', false, 'strict') as 'strict' | 'lax' | 'none',
   ...(AUTH_COOKIE_DOMAIN ? { domain: AUTH_COOKIE_DOMAIN } : {}),
 }
 

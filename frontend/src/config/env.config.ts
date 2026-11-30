@@ -164,6 +164,7 @@ const env = {
   MAP_LONGITUDE: Number(String(import.meta.env.VITE_BC_MAP_LONGITUDE || '69.3451')),
   MAP_ZOOM: Number(String(import.meta.env.VITE_BC_MAP_ZOOM || '5')),
   PASSWORD_MIN_LENGTH: 6,
+  X_ACCESS_TOKEN: 'x-access-token',
 }
 
 export default env
