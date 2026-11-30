@@ -231,38 +231,38 @@ const BookingList = ({
       {
         field: 'driver',
         headerName: strings.DRIVER,
-        flex: 1,
-        minWidth: 160,
+        width: 150,
+        minWidth: 130,
         renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <Link href={`/user?u=${(row.driver as bookcarsTypes.User)?._id}`}>{value}</Link>,
         valueGetter: (value: bookcarsTypes.User) => value?.fullName,
       },
       {
         field: 'from',
         headerName: commonStrings.FROM,
-        flex: 1,
-        minWidth: 110,
+        width: 165,
+        minWidth: 150,
         valueGetter: (value: string) => getDate(value),
       },
       {
         field: 'to',
         headerName: commonStrings.TO,
-        flex: 1,
-        minWidth: 110,
+        width: 165,
+        minWidth: 150,
         valueGetter: (value: string) => getDate(value),
       },
       {
         field: 'price',
         headerName: strings.PRICE,
-        flex: 1,
-        minWidth: 120,
-        renderCell: ({ value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <span className="bp">{value}</span>,
+        width: 120,
+        minWidth: 110,
+        renderCell: ({ value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <span className="bp tabular-nums">{value}</span>,
         valueGetter: (value: number) => bookcarsHelper.formatPrice(value, commonStrings.CURRENCY, language as string),
       },
       {
         field: 'status',
         headerName: strings.STATUS,
-        flex: 1,
-        minWidth: 150,
+        width: 150,
+        minWidth: 140,
         renderCell: ({ value }: GridRenderCellParams<bookcarsTypes.Booking, bookcarsTypes.BookingStatus>) => <BookingStatus value={value!} showIcon />,
         valueGetter: (value: string) => value,
       },
@@ -271,7 +271,8 @@ const BookingList = ({
         headerName: '',
         sortable: false,
         disableColumnMenu: true,
-        minWidth: 110,
+        width: 100,
+        minWidth: 96,
         renderCell: ({ row }: GridRenderCellParams<bookcarsTypes.Booking>) => {
           const handleDelete = (e: React.MouseEvent<HTMLElement>) => {
             e.stopPropagation() // don't select this row after clicking
@@ -329,8 +330,8 @@ const BookingList = ({
       _columns.unshift({
         field: 'car',
         headerName: strings.CAR,
-        flex: 1,
-        minWidth: 180,
+        width: 170,
+        minWidth: 150,
         renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => <Link href={`/car?cr=${(row.car as bookcarsTypes.Car)?._id}`}>{value}</Link>,
         valueGetter: (value: bookcarsTypes.Car) => value?.name,
       })
@@ -340,13 +341,49 @@ const BookingList = ({
       _columns.unshift({
         field: 'supplier',
         headerName: commonStrings.SUPPLIER,
-        flex: 1,
-        minWidth: 160,
-        renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => (
-          <Link href={`/supplier?c=${(row.supplier as bookcarsTypes.User)?._id}`} className="cell-supplier">
-            <img src={helper.getUserAvatarUrl((row.supplier as bookcarsTypes.User).avatar)} alt={value} />
-          </Link>
-        ),
+        width: 195,
+        minWidth: 165,
+        renderCell: ({ row, value }: GridRenderCellParams<bookcarsTypes.Booking, string>) => {
+          const sup = row.supplier as bookcarsTypes.User
+          const initials = (value || sup?.fullName || 'SR')
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((w) => w[0]?.toUpperCase() || '')
+            .join('')
+          return (
+            <Link href={`/supplier?c=${sup?._id}`} className="cell-supplier" style={{ width: '100%', display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
+              <span
+                style={{
+                  width: 26,
+                  height: 26,
+                  borderRadius: 7,
+                  background: 'linear-gradient(135deg, #059669, #0F172A)',
+                  color: '#fff',
+                  fontSize: 10,
+                  fontWeight: 800,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                {initials}
+                {sup?.avatar && (
+                  <img
+                    src={helper.getUserAvatarUrl(sup.avatar)}
+                    alt=""
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+                    onError={(e) => { e.currentTarget.style.display = 'none' }}
+                  />
+                )}
+              </span>
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 500 }}>{value}</span>
+            </Link>
+          )
+        },
         valueGetter: (value: bookcarsTypes.User) => value?.fullName,
       })
     }
@@ -544,7 +581,13 @@ const BookingList = ({
                     <span className="booking-detail-title">{commonStrings.SUPPLIER}</span>
                     <div className="booking-detail-value">
                       <div className="car-supplier">
-                        <img src={helper.getUserAvatarUrl((booking.supplier as bookcarsTypes.User).avatar)} alt={(booking.supplier as bookcarsTypes.User).fullName} />
+                        {(booking.supplier as bookcarsTypes.User).avatar && (
+                          <img
+                            src={helper.getUserAvatarUrl((booking.supplier as bookcarsTypes.User).avatar)}
+                            alt=""
+                            onError={(e) => { e.currentTarget.style.display = 'none' }}
+                          />
+                        )}
                         <span className="car-supplier-name">{(booking.supplier as bookcarsTypes.User).fullName}</span>
                       </div>
                     </div>

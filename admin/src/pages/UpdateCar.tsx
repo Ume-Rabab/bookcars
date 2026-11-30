@@ -266,19 +266,19 @@ const UpdateCar = () => {
               }
 
               const _supplier = {
-                _id: _car.supplier._id as string,
-                name: _car.supplier.fullName,
-                image: _car.supplier.avatar,
+                _id: (_car.supplier?._id || '') as string,
+                name: _car.supplier?.fullName || '',
+                image: _car.supplier?.avatar || '',
               }
 
               setCar(_car)
               setImageRequired(!_car.image)
-              setValue('name', _car.name)
+              setValue('name', _car.name || '')
               setValue('licensePlate', _car.licensePlate || '')
               setValue('supplier', _supplier)
-              setValue('minimumAge', _car.minimumAge.toString())
+              setValue('minimumAge', (_car.minimumAge ?? env.MINIMUM_AGE).toString())
               const lcs: Option[] = []
-              for (const loc of _car.locations) {
+              for (const loc of (_car.locations || [])) {
                 const { _id, name: _name } = loc
                 const lc: Option = { _id, name: _name ?? '' }
                 lcs.push(lc)
@@ -296,8 +296,8 @@ const UpdateCar = () => {
               setValue('discountedWeeklyPrice', getPriceAsString(_car.discountedWeeklyPrice))
               setValue('monthlyPrice', getPriceAsString(_car.monthlyPrice))
               setValue('discountedMonthlyPrice', getPriceAsString(_car.discountedMonthlyPrice))
-              setValue('deposit', _car.deposit.toString())
-              setValue('range', _car.range)
+              setValue('deposit', (_car.deposit ?? 0).toString())
+              setValue('range', _car.range || '')
               setValue('multimedia', _car.multimedia || [])
               if (_car.rating) {
                 setValue('rating', _car.rating.toString())
@@ -305,26 +305,26 @@ const UpdateCar = () => {
               if (_car.co2) {
                 setValue('co2', _car.co2.toString())
               }
-              setValue('available', _car.available)
+              setValue('available', _car.available ?? true)
               setValue('fullyBooked', _car.fullyBooked || false)
               setValue('comingSoon', _car.comingSoon || false)
               setValue('blockOnPay', _car.blockOnPay || false)
-              setValue('type', _car.type)
-              setValue('gearbox', _car.gearbox)
-              setValue('aircon', _car.aircon)
-              setValue('seats', _car.seats.toString())
-              setValue('doors', _car.doors.toString())
-              setValue('fuelPolicy', _car.fuelPolicy)
-              setValue('mileage', extraToString(_car.mileage))
-              setValue('cancellation', extraToString(_car.cancellation))
-              setValue('amendments', extraToString(_car.amendments))
-              setValue('theftProtection', extraToString(_car.theftProtection))
-              setValue('collisionDamageWaiver', extraToString(_car.collisionDamageWaiver))
-              setValue('fullInsurance', extraToString(_car.fullInsurance))
-              setValue('additionalDriver', extraToString(_car.additionalDriver))
-              setValue('isDateBasedPrice', _car.isDateBasedPrice)
+              setValue('type', _car.type || '')
+              setValue('gearbox', _car.gearbox || '')
+              setValue('aircon', _car.aircon ?? false)
+              setValue('seats', (_car.seats ?? 5).toString())
+              setValue('doors', (_car.doors ?? 4).toString())
+              setValue('fuelPolicy', _car.fuelPolicy || '')
+              setValue('mileage', extraToString(_car.mileage ?? -1))
+              setValue('cancellation', extraToString(_car.cancellation ?? -1))
+              setValue('amendments', extraToString(_car.amendments ?? -1))
+              setValue('theftProtection', extraToString(_car.theftProtection ?? -1))
+              setValue('collisionDamageWaiver', extraToString(_car.collisionDamageWaiver ?? -1))
+              setValue('fullInsurance', extraToString(_car.fullInsurance ?? -1))
+              setValue('additionalDriver', extraToString(_car.additionalDriver ?? -1))
+              setValue('isDateBasedPrice', Boolean(_car.isDateBasedPrice))
               const _dateBasedPrices: DateBasedPrice[] = []
-              for (const dbp of _car.dateBasedPrices) {
+              for (const dbp of (_car.dateBasedPrices || [])) {
                 const { _id, startDate, endDate, dailyPrice } = dbp
                 const db: DateBasedPrice = { _id, startDate: new Date(startDate!), endDate: new Date(endDate!), dailyPrice: dailyPrice.toString() }
                 _dateBasedPrices.push(db)

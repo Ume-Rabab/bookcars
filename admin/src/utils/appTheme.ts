@@ -11,8 +11,8 @@ export const appThemeOptions = (mode: 'light' | 'dark'): ThemeOptions => {
   return {
     palette: {
       mode,
-      primary: { main: '#ffa62b', contrastText: '#171b24' },
-      secondary: { main: dark ? '#58c7d6' : '#107487', contrastText: dark ? '#10252a' : '#ffffff' },
+      primary: { main: '#059669', contrastText: '#ffffff' },
+      secondary: { main: dark ? '#34d399' : '#047857', contrastText: '#ffffff' },
       background: { default: dark ? '#10151e' : '#f7f8fa', paper: surface },
       text: { primary: text, secondary: muted, disabled: dark ? '#8c97a8' : '#727c8a' },
       divider: border,

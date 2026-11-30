@@ -76,11 +76,15 @@ div.cars div.filter-progress-wrapper .filter-progress {
 @media only screen and (width >=960px) {
   div.cars {
     flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   div.cars div.col-1 {
-    width: 300px;
-    margin-left: 20px;
+    width: 280px;
+    flex-shrink: 0;
+    margin-left: 16px;
   }
 
   div.cars div.col-2 {
@@ -88,6 +92,9 @@ div.cars div.filter-progress-wrapper .filter-progress {
     flex-direction: column;
     align-items: center;
     flex: 1;
+    min-width: 0;
+    padding: 12px 20px;
+    box-sizing: border-box;
   }
 
   div.cars div.search {

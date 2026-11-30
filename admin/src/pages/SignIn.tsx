@@ -137,10 +137,11 @@ const SignIn = () => {
             <form onSubmit={handleSubmit(onSubmit)}>
               <h1 className="signin-form-title">{strings.SIGN_IN_HEADING}</h1>
               <FormControl fullWidth margin="dense" variant="outlined" error={!!errors.email}>
-                <InputLabel htmlFor="email">{commonStrings.EMAIL}</InputLabel>
+                <InputLabel htmlFor="email" shrink>{commonStrings.EMAIL}</InputLabel>
                 <OutlinedInput
                   id="email"
                   label={commonStrings.EMAIL}
+                  notched
                   {...register('email')}
                   onChange={(e) => {
                     if (errors.email) {

@@ -77,6 +77,9 @@ const DatePicker = ({
           textField: {
             variant: variant || 'standard',
             required,
+            size: variant === 'outlined' ? 'small' : undefined,
+            fullWidth: true,
+            InputLabelProps: variant === 'outlined' ? { shrink: true } : undefined,
           },
           actionBar: {
             actions: ['accept', 'cancel', 'clear'],

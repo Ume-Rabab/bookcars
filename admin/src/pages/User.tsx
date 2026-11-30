@@ -42,8 +42,8 @@ import * as SupplierService from '@/services/SupplierService'
 import '@/assets/css/user.css'
 
 // ── Design tokens ──────────────────────────────────────────────
-const EMERALD = '#107487'
-const GOLD = '#995000'
+const EMERALD = '#059669'
+const GOLD = '#D97706'
 const OBSIDIAN = '#0F172A'
 const CRIMSON = '#DC2626'
 const CANVAS = 'var(--sr-ink)'
@@ -200,6 +200,7 @@ return
             helper.error(err)
             setLoading(false)
             setVisible(false)
+            setNoMatch(true)
           }
         } else {
           setLoading(false)
@@ -209,6 +210,8 @@ return
         setLoading(false)
         setNoMatch(true)
       }
+    } else {
+      setLoading(false)
     }
   }
 

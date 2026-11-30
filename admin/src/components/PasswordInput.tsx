@@ -78,12 +78,14 @@ const PasswordInput: React.FC<CombinedProps> = ({
     >
       <InputLabel
         htmlFor={inputProps.id || inputProps.name}
+        shrink={variant === 'outlined' ? true : undefined}
       >
         {label}
       </InputLabel>
       <InputComponent
         {...commonProps}
         label={variant === 'outlined' ? label : undefined}
+        {...(variant === 'outlined' ? { notched: true } : {})}
       />
       <FormHelperText>{helperText}</FormHelperText>
     </FormControl>

@@ -39,7 +39,7 @@ import * as SupplierService from '@/services/SupplierService'
 import '@/assets/css/bookings.css'
 
 // ─── Design tokens ───────────────────────────────────────────────────────────
-const EMERALD = '#107487'
+const EMERALD = '#059669'
 const EMERALD_HOVER = '#047857'
 const GOLD = '#995000'
 const CRIMSON = '#DC2626'
@@ -363,7 +363,7 @@ const Bookings = () => {
   return (
     <Layout onLoad={onLoad} strict>
       {user && (
-        <Box sx={{ background: CANVAS, minHeight: '100vh' }}>
+        <Box sx={{ background: CANVAS, height: { md: 'calc(100vh - 64px)' }, minHeight: 'calc(100vh - 64px)', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
           {/* ── Top filter bar ── */}
           <Box
             sx={{

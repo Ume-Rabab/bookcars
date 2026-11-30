@@ -338,7 +338,7 @@ return true
             label={currentUser?.type === bookcarsTypes.UserType.Admin ? 'SUPER ADMIN' : 'FLEET PARTNER'}
             size="small"
             sx={{
-              bgcolor: '#107487',
+              bgcolor: '#059669',
               color: '#FFFFFF',
               fontWeight: 700,
               fontSize: 10,
@@ -352,7 +352,7 @@ return true
             size="small"
             variant="outlined"
             sx={{
-              borderColor: 'rgba(255, 255, 255, 0.2)',
+              borderColor: 'var(--sr-border, rgba(15, 23, 42, 0.18))',
               color: 'var(--sr-muted)',
               fontSize: 9,
               letterSpacing: '0.06em',
@@ -376,7 +376,7 @@ return true
             onClick={() => handleNavClick('/operations-dashboard')}
             sx={sidebarItemStyle(isCurrent('/operations-dashboard'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/operations-dashboard') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/operations-dashboard') ? '#059669' : '#94A3B8' }}>
               <OperationsIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Command Center" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/operations-dashboard') ? 700 : 500 }} />
@@ -387,7 +387,7 @@ return true
             onClick={() => handleNavClick('/scheduler')}
             sx={sidebarItemStyle(isCurrent('/scheduler'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/scheduler') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/scheduler') ? '#059669' : '#94A3B8' }}>
               <SchedulerIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Live Scheduler" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/scheduler') ? 700 : 500 }} />
@@ -398,7 +398,7 @@ return true
             onClick={() => handleNavClick('/')}
             sx={sidebarItemStyle(isCurrent('/'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/') ? '#059669' : '#94A3B8' }}>
               <DashboardIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="All Bookings" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/') ? 700 : 500 }} />
@@ -416,7 +416,7 @@ return true
             onClick={() => handleNavClick('/cars')}
             sx={sidebarItemStyle(isCurrent('/cars'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/cars') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/cars') ? '#059669' : '#94A3B8' }}>
               <CarsIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Vehicle Fleet" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/cars') ? 700 : 500 }} />
@@ -427,10 +427,10 @@ return true
             onClick={() => handleNavClick('/ai-intake')}
             sx={sidebarItemStyle(isCurrent('/ai-intake'), true)}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: '#F59E0B' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/ai-intake') ? '#059669' : '#D97706' }}>
               <AIIcon fontSize="small" />
             </ListItemIcon>
-            <ListItemText primary="✨ AI Fleet Intake" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/ai-intake') ? 700 : 600, color: 'var(--sr-accent-text)' }} />
+            <ListItemText primary="AI Fleet Intake" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/ai-intake') ? 700 : 600 }} />
           </ListItemButton>
 
           <ListItemButton
@@ -438,7 +438,7 @@ return true
             onClick={() => handleNavClick('/maintenance')}
             sx={sidebarItemStyle(isCurrent('/maintenance'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/maintenance') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/maintenance') ? '#059669' : '#94A3B8' }}>
               <BuildIconSmall />
             </ListItemIcon>
             <ListItemText primary="Maintenance Logs" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/maintenance') ? 700 : 500 }} />
@@ -449,7 +449,7 @@ return true
             onClick={() => handleNavClick('/vehicle-documents')}
             sx={sidebarItemStyle(isCurrent('/vehicle-documents'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/vehicle-documents') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/vehicle-documents') ? '#059669' : '#94A3B8' }}>
               <DocumentsIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Smart Card Vault" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/vehicle-documents') ? 700 : 500 }} />
@@ -467,7 +467,7 @@ return true
             onClick={() => handleNavClick('/locations')}
             sx={sidebarItemStyle(isCurrent('/locations'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/locations') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/locations') ? '#059669' : '#94A3B8' }}>
               <LocationsIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Pickup Hubs" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/locations') ? 700 : 500 }} />
@@ -478,7 +478,7 @@ return true
             onClick={() => handleNavClick('/suppliers')}
             sx={sidebarItemStyle(isCurrent('/suppliers'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/suppliers') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/suppliers') ? '#059669' : '#94A3B8' }}>
               <SuppliersIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Fleet Suppliers" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/suppliers') ? 700 : 500 }} />
@@ -489,7 +489,7 @@ return true
             onClick={() => handleNavClick('/pricing')}
             sx={sidebarItemStyle(isCurrent('/pricing'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/pricing') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/pricing') ? '#059669' : '#94A3B8' }}>
               <PricingIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Dynamic PKR Pricing" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/pricing') ? 700 : 500 }} />
@@ -501,7 +501,7 @@ return true
               onClick={() => handleNavClick('/bank-details')}
               sx={sidebarItemStyle(isCurrent('/bank-details'))}
             >
-              <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/bank-details') ? '#E8890C' : '#94A3B8' }}>
+              <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/bank-details') ? '#059669' : '#94A3B8' }}>
                 <BankDetailsIcon fontSize="small" />
               </ListItemIcon>
               <ListItemText primary="Payout Bank Details" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/bank-details') ? 700 : 500 }} />
@@ -513,7 +513,7 @@ return true
             onClick={() => handleNavClick('/users')}
             sx={sidebarItemStyle(isCurrent('/users'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/users') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/users') ? '#059669' : '#94A3B8' }}>
               <UsersIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Renters & KYC" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/users') ? 700 : 500 }} />
@@ -524,7 +524,7 @@ return true
             onClick={() => handleNavClick('/settings')}
             sx={sidebarItemStyle(isCurrent('/settings'))}
           >
-            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/settings') ? '#E8890C' : '#94A3B8' }}>
+            <ListItemIcon sx={{ minWidth: 36, color: isCurrent('/settings') ? '#059669' : '#94A3B8' }}>
               <SettingsIcon fontSize="small" />
             </ListItemIcon>
             <ListItemText primary="Console Settings" primaryTypographyProps={{ fontSize: 13, fontWeight: isCurrent('/settings') ? 700 : 500 }} />
@@ -722,11 +722,11 @@ function sidebarItemStyle(selected: boolean, isAi: boolean = false) {
     return {
       mb: 0.5,
       borderRadius: '8px',
-      bgcolor: 'rgba(255, 166, 43, 0.18)',
-      color: 'var(--sr-accent-text)',
-      borderLeft: '3px solid #FFA62B',
+      bgcolor: isAi ? 'rgba(217, 119, 6, 0.12)' : 'rgba(5, 150, 105, 0.12)',
+      color: isAi ? '#B45309' : '#059669',
+      borderLeft: `3px solid ${isAi ? '#D97706' : '#059669'}`,
       '&:hover': {
-        bgcolor: isAi ? 'rgba(245, 158, 11, 0.22)' : 'rgba(5, 150, 105, 0.22)',
+        bgcolor: isAi ? 'rgba(217, 119, 6, 0.18)' : 'rgba(5, 150, 105, 0.18)',
       }
     }
   }

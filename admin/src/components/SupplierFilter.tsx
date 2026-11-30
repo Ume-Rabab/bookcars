@@ -24,6 +24,7 @@ const SupplierFilter = ({
   const [suppliers, setSuppliers] = useState<bookcarsTypes.User[]>([])
   const [checkedSuppliers, setCheckedSuppliers] = useState<string[]>([])
   const [allChecked, setAllChecked] = useState(false)
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({})
   const refs = useRef<(HTMLInputElement | null)[]>([])
 
   useEffect(() => {
@@ -134,12 +135,31 @@ const SupplierFilter = ({
                   tabIndex={0}
                   onClick={handleSupplierClick}
                   className="supplier"
+                  title={supplier.fullName}
                 >
-                  <img
-                    src={helper.getUserAvatarUrl(supplier.avatar)}
-                    alt={supplier.fullName}
-                    title={supplier.fullName}
-                  />
+                  {supplier.avatar && !brokenImages[supplier._id as string] ? (
+                    <img
+                      src={helper.getUserAvatarUrl(supplier.avatar)}
+                      alt={supplier.fullName}
+                      title={supplier.fullName}
+                      onError={() => setBrokenImages((prev) => ({ ...prev, [supplier._id as string]: true }))}
+                    />
+                  ) : (
+                    <span
+                      style={{
+                        fontSize: 10,
+                        fontWeight: 700,
+                        color: '#059669',
+                        padding: '0 4px',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        maxWidth: '100%',
+                      }}
+                    >
+                      {supplier.fullName?.split(' ')[0] || 'SR'}
+                    </span>
+                  )}
                 </span>
                 {!!supplier.carCount && <span className="car-count">{`(${supplier.carCount})`}</span>}
               </li>

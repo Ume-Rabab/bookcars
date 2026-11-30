@@ -149,14 +149,15 @@ const Locations = () => {
           </Box>
 
           {/* Quick Hub Quick-Select List */}
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, maxHeight: { lg: 540 }, overflowY: 'auto' }}>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: 'var(--sr-text, #0B1120)', letterSpacing: '-0.01em' }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, maxHeight: { lg: 560 }, overflowY: 'auto', pr: { lg: 0.5 } }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: 'var(--sr-text, #0B1120)', letterSpacing: '-0.01em', flexShrink: 0 }}>
               Active Mobility Corridors
             </Typography>
             {FEATURED_HUBS.map((hub) => (
               <Card
                 key={hub.id}
                 sx={{
+                  flexShrink: 0,
                   borderRadius: '14px',
                   border: '1px solid var(--sr-border, #E2E8F0)',
                   bgcolor: 'var(--sr-surface, #FFFFFF)',

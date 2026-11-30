@@ -54,7 +54,7 @@
   }
 
   /* These split views position their outer frame against the viewport. */
-  body.admin-sidebar-open :is(div.bookings, div.scheduler, div.users) {
+  body.admin-sidebar-open :is(div.scheduler, div.users) {
     left: 260px;
   }
 }

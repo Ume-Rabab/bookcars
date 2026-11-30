@@ -92,8 +92,7 @@ const BookingFilter = ({
               setValue('from', date || undefined)
             }}
             language={language}
-            variant="standard"
-
+            variant="outlined"
           />
         </FormControl>
         <FormControl fullWidth margin="dense">
@@ -104,20 +103,20 @@ const BookingFilter = ({
             value={to}
             onChange={(date) => setValue('to', date || undefined)}
             language={language}
-            variant="standard"
+            variant="outlined"
           />
         </FormControl>
         <FormControl fullWidth margin="dense">
           <LocationSelectList
             label={strings.PICK_UP_LOCATION}
-            variant="standard"
+            variant="outlined"
             onChange={(locations) => setValue('pickupLocation', locations.length > 0 ? locations[0]._id : '')}
           />
         </FormControl>
         <FormControl fullWidth margin="dense">
           <LocationSelectList
             label={strings.DROP_OFF_LOCATION}
-            variant="standard"
+            variant="outlined"
             onChange={(locations) => setValue('dropOffLocation', locations.length > 0 ? locations[0]._id : '')}
           />
         </FormControl>
@@ -125,7 +124,9 @@ const BookingFilter = ({
           <TextField
             {...register('keyword')}
             inputRef={inputRef}
-            variant="standard"
+            variant="outlined"
+            size="small"
+            label={commonStrings.SEARCH}
             value={keyword || ''}
             onChange={(e) => setValue('keyword', e.target.value)}
             placeholder={commonStrings.SEARCH_PLACEHOLDER}

@@ -101,11 +101,14 @@ body {
   color: var(--sr-muted);
 }
 
-#root .MuiOutlinedInput-root,
-#root .MuiInputBase-root,
-#root .MuiSelect-select {
+#root .MuiOutlinedInput-root {
   color: var(--sr-text);
   background-color: rgba(255, 255, 255, .035);
+}
+#root .MuiInput-root,
+#root .MuiSelect-select {
+  color: var(--sr-text);
+  background-color: transparent;
 }
 
 /* MUI X date/time fields render text in section spans, not the input itself.
@@ -330,8 +333,9 @@ html[data-theme='light'] #root .MuiMenuItem-root,
 html[data-theme='light'] #root .MuiTableCell-root,
 html[data-theme='light'] #root .MuiDataGrid-cell,
 html[data-theme='light'] #root .MuiDataGrid-columnHeader { color: var(--sr-text); }
-html[data-theme='light'] #root .MuiInputBase-root,
-html[data-theme='light'] #root .MuiSelect-select { color: var(--sr-text); background-color: var(--sr-surface); }
+html[data-theme='light'] #root .MuiOutlinedInput-root { color: var(--sr-text); background-color: var(--sr-surface); }
+html[data-theme='light'] #root .MuiInput-root,
+html[data-theme='light'] #root .MuiSelect-select { color: var(--sr-text); background-color: transparent; }
 html[data-theme='light'] #root .MuiPickersInputBase-root,
 html[data-theme='light'] #root .MuiPickersInputBase-sectionsContainer,
 html[data-theme='light'] #root .MuiPickersSectionList-root,
@@ -342,7 +346,7 @@ html[data-theme='light'] #root .MuiPickersSectionList-sectionSeparator {
   -webkit-text-fill-color: #202024 !important;
   opacity: 1 !important;
 }
-html[data-theme='light'] #root .MuiPickersInputBase-root { background-color: #fff !important; }
+html[data-theme='light'] #root .MuiPickersOutlinedInput-root { background-color: #fff !important; }
 html[data-theme='light'] #root input::placeholder,
 html[data-theme='light'] #root textarea::placeholder { color: #696a70; opacity: 1; }
 html[data-theme='light'] #root .MuiOutlinedInput-notchedOutline { border-color: rgba(25,25,28,.22); }
@@ -772,5 +776,41 @@ html, body, #root { background: var(--sr-ink); }
 /* Keyboard focus follows the brand accent instead of the cool cyan ring,
    which clashed with the orange buttons and field outlines. */
 html[data-app] #root :focus-visible {
-  outline-color: var(--sr-gold, #ffa62b);
+  outline-color: var(--sr-emerald, #059669);
+}
+
+/* Prevent double focus rings inside MUI inputs (outer notchedOutline already shows focus) */
+#root .MuiInputBase-input:focus,
+#root .MuiInputBase-input:focus-visible,
+#root .MuiOutlinedInput-input:focus,
+#root .MuiOutlinedInput-input:focus-visible,
+#root .MuiSelect-select:focus,
+#root .MuiSelect-select:focus-visible,
+#root .MuiPickersSectionList-root:focus,
+#root .MuiPickersSectionList-root:focus-visible {
+  outline: none !important;
+}
+
+/* Ensure standard/outlined MUI labels are always visible above transparent inputs */
+#root .MuiInputLabel-root {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sign-in button in header & auth pages: Trust Emerald with crisp white text */
+html[data-app] #root .header .MuiButton-root.btn-sign-in,
+html[data-app] #root .signin-buttons .btn-primary {
+  background: #059669 !important;
+  border-color: #059669 !important;
+  color: #ffffff !important;
+}
+html[data-app] #root .header .MuiButton-root.btn-sign-in *,
+html[data-app] #root .signin-buttons .btn-primary * {
+  color: #ffffff !important;
+}
+html[data-app] #root .header .MuiButton-root.btn-sign-in:hover,
+html[data-app] #root .signin-buttons .btn-primary:hover {
+  background: #047857 !important;
+  border-color: #047857 !important;
+  color: #ffffff !important;
 }

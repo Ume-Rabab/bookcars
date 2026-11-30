@@ -102,7 +102,6 @@ body {
 }
 
 #root .MuiOutlinedInput-root,
-#root .MuiInputBase-root,
 #root .MuiSelect-select {
   color: var(--sr-text);
   background-color: rgba(255, 255, 255, .035);
@@ -131,9 +130,13 @@ html[data-theme='dark'] #root .MuiCheckbox-root:not(.Mui-checked),
 html[data-theme='dark'] #root .MuiRadio-root:not(.Mui-checked) { color: rgba(245,245,247,.78); }
 
 #root .MuiButton-containedPrimary,
-#root .MuiButton-contained:not(.btn-search) {
-  color: var(--sr-on-gold);
-  background: linear-gradient(135deg, #e4c55d, #bd9829);
+#root .MuiButton-contained:not(.btn-search):not(.btn-secondary) {
+  color: #ffffff;
+  background: #059669;
+}
+#root .MuiButton-containedPrimary:hover,
+#root .MuiButton-contained:not(.btn-search):not(.btn-secondary):hover {
+  background: #047857;
 }
 
 #root .MuiButton-outlined,
@@ -219,7 +222,7 @@ html[data-theme='light'] #root .MuiDataGrid-root,
 html[data-theme='light'] #root .MuiTableContainer-root,
 html[data-theme='light'] #root .MuiDialog-paper,
 html[data-theme='light'] #root .MuiDrawer-paper { color: var(--sr-text) !important; background-color: var(--sr-surface) !important; border-color: var(--sr-border); }
-html[data-theme='light'] html[data-theme='light'] #root .MuiFormControlLabel-label,
+html[data-theme='light'] #root .MuiFormControlLabel-label,
 html[data-theme='light'] #root .MuiFormLabel-root,
 html[data-theme='light'] #root .MuiInputLabel-root,
 html[data-theme='light'] #root .MuiFormHelperText-root,
@@ -230,8 +233,9 @@ html[data-theme='light'] #root .MuiDataGrid-cell,
 html[data-theme='light'] #root .MuiDataGrid-columnHeader { color: var(--sr-text); }
 html[data-theme='light'] #root .MuiTypography-colorTextSecondary,
 html[data-theme='light'] #root .MuiFormHelperText-root:not(.Mui-error) { color: var(--sr-muted); }
-html[data-theme='light'] #root .MuiInputBase-root,
-html[data-theme='light'] #root .MuiSelect-select { color: var(--sr-text); background-color: var(--sr-surface); }
+html[data-theme='light'] #root .MuiOutlinedInput-root { color: var(--sr-text); background-color: var(--sr-surface); }
+html[data-theme='light'] #root .MuiInput-root,
+html[data-theme='light'] #root .MuiSelect-select { color: var(--sr-text); background-color: transparent; }
 html[data-theme='light'] #root input::placeholder,
 html[data-theme='light'] #root textarea::placeholder { color: #696a70; opacity: 1; }
 html[data-theme='light'] #root .MuiOutlinedInput-notchedOutline { border-color: rgba(25,25,28,.22); }
@@ -277,8 +281,9 @@ html[data-theme='dark'] #root .MuiDataGrid-cell,
 html[data-theme='dark'] #root .MuiDataGrid-columnHeader { color: var(--sr-text); }
 html[data-theme='dark'] #root .MuiTypography-colorTextSecondary,
 html[data-theme='dark'] #root .MuiFormHelperText-root:not(.Mui-error) { color: var(--sr-muted); }
-html[data-theme='dark'] #root .MuiInputBase-root,
-html[data-theme='dark'] #root .MuiSelect-select { color: var(--sr-text); background-color: rgba(255,255,255,.035); }
+html[data-theme='dark'] #root .MuiOutlinedInput-root { color: var(--sr-text); background-color: rgba(255,255,255,.035); }
+html[data-theme='dark'] #root .MuiInput-root,
+html[data-theme='dark'] #root .MuiSelect-select { color: var(--sr-text); background-color: transparent; }
 html[data-theme='dark'] #root .MuiOutlinedInput-notchedOutline { border-color: rgba(245,245,247,.24); }
 html[data-theme='dark'] #root .MuiTableHead-root,
 html[data-theme='dark'] #root .MuiDataGrid-columnHeaders { background: #202023; }
@@ -306,5 +311,35 @@ html[data-theme] #root .header .MuiAppBar-root .MuiIconButton-root .MuiSvgIcon-r
 /* Keyboard focus follows the brand accent instead of the cool cyan ring,
    which clashed with the orange buttons and field outlines. */
 html[data-app] #root :focus-visible {
-  outline-color: var(--sr-gold, #ffa62b);
+  outline-color: var(--sr-emerald, #059669);
+}
+
+/* Prevent double focus rings inside MUI inputs (outer notchedOutline already shows focus) */
+#root .MuiInputBase-input:focus,
+#root .MuiInputBase-input:focus-visible,
+#root .MuiOutlinedInput-input:focus,
+#root .MuiOutlinedInput-input:focus-visible,
+#root .MuiSelect-select:focus,
+#root .MuiSelect-select:focus-visible,
+#root .MuiPickersSectionList-root:focus,
+#root .MuiPickersSectionList-root:focus-visible {
+  outline: none !important;
+}
+
+/* Ensure standard/outlined MUI labels are always visible above transparent inputs */
+#root .MuiInputLabel-root {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Sign-In primary CTA in Trust Emerald green matching customer storefront */
+html[data-app] #root .signin-buttons .btn-primary,
+html[data-app] #root .signin-buttons .MuiButton-containedPrimary {
+  background: #059669 !important;
+  color: #ffffff !important;
+}
+html[data-app] #root .signin-buttons .btn-primary:hover,
+html[data-app] #root .signin-buttons .MuiButton-containedPrimary:hover {
+  background: #047857 !important;
+  color: #ffffff !important;
 }

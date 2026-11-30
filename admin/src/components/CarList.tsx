@@ -47,6 +47,24 @@ import CO2MaxIcon from '@/assets/img/co2-max-icon.png'
 
 import '@/assets/css/car-list.css'
 
+const getFallbackCarPhoto = (name?: string): string => {
+  const n = (name || '').toLowerCase()
+  if (n.includes('sportage')) return '/cars/kia-sportage.jpg'
+  if (n.includes('fortuner')) return '/cars/toyota-fortuner.jpg'
+  if (n.includes('prado')) return '/cars/toyota-prado.jpg'
+  if (n.includes('altis')) return '/cars/toyota-corolla-altis.jpg'
+  if (n.includes('corolla') || n.includes('yaris')) return '/cars/toyota-corolla.jpg'
+  if (n.includes('civic')) return '/cars/honda-civic.jpg'
+  if (n.includes('city')) return '/cars/honda-city.jpg'
+  if (n.includes('br-v') || n.includes('brv')) return '/cars/honda-brv.jpg'
+  if (n.includes('tucson')) return '/cars/hyundai-tucson.jpg'
+  if (n.includes('hiace')) return '/cars/toyota-hiace.jpg'
+  if (n.includes('alto')) return '/cars/suzuki-alto.jpg'
+  if (n.includes('cultus')) return '/cars/suzuki-cultus.jpg'
+  if (n.includes('wagon')) return '/cars/suzuki-wagonr.jpg'
+  return '/cars/toyota-corolla.jpg'
+}
+
 interface CarListProps {
   suppliers?: string[]
   keyword?: string
@@ -434,7 +452,17 @@ return
               return (
                 <article key={car._id}>
                   <div className="car">
-                    <img src={bookcarsHelper.joinURL(env.CDN_CARS, car.image)} alt={car.name} className="car-img" />
+                    <img
+                      src={car.image ? bookcarsHelper.joinURL(env.CDN_CARS, car.image) : getFallbackCarPhoto(car.name)}
+                      alt={car.name}
+                      className="car-img"
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.fallbackApplied) {
+                          e.currentTarget.dataset.fallbackApplied = '1'
+                          e.currentTarget.src = getFallbackCarPhoto(car.name)
+                        }
+                      }}
+                    />
                     <div className="car-footer">
                       <div className="car-footer-row1">
                         <div className="rating">

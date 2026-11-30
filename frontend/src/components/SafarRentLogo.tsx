@@ -21,9 +21,9 @@ export const SafarRentLogo: React.FC<SafarRentLogoProps> = ({
 
   const current = iconSizes[size]
   const isLight = variant === 'light'
-  const safarColor = isLight ? '#FFA62B' : 'var(--sr-text, #171b24)'
-  const rentColor = isLight ? '#FFFFFF' : '#E8890C'
-  const subColor = isLight ? '#b4bdca' : 'var(--sr-muted, #596273)'
+  const safarColor = isLight ? '#FFFFFF' : '#0B1120'
+  const rentColor = isLight ? '#10B981' : '#059669'
+  const subColor = isLight ? '#94A3B8' : '#64748B'
 
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 12, textDecoration: 'none', userSelect: 'none' }}>
@@ -38,12 +38,12 @@ export const SafarRentLogo: React.FC<SafarRentLogoProps> = ({
       >
         <defs>
           <linearGradient id="emeraldMint" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#FFB020" />
-            <stop offset="100%" stopColor="#F08A12" />
+            <stop offset="0%" stopColor="#059669" />
+            <stop offset="100%" stopColor="#10B981" />
           </linearGradient>
           <linearGradient id="mintGlow" x1="0%" y1="100%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FFC14D" />
-            <stop offset="100%" stopColor="#E8890C" />
+            <stop offset="0%" stopColor="#10B981" />
+            <stop offset="100%" stopColor="#34D399" />
           </linearGradient>
         </defs>
 
@@ -54,8 +54,8 @@ export const SafarRentLogo: React.FC<SafarRentLogoProps> = ({
           width="44"
           height="44"
           rx="13"
-          fill={isLight ? '#0B1120' : '#0B1120'}
-          stroke="rgba(255, 166, 43, 0.45)"
+          fill="#0B1120"
+          stroke="rgba(16, 185, 129, 0.35)"
           strokeWidth="1.5"
         />
 
@@ -82,7 +82,7 @@ export const SafarRentLogo: React.FC<SafarRentLogoProps> = ({
         />
 
         {/* Location Pin Dot */}
-        <circle cx="37" cy="15" r="2.5" fill="#FFA62B" />
+        <circle cx="37" cy="15" r="2.5" fill="#10B981" />
         <circle cx="37" cy="15" r="1.2" fill="#0B1120" />
       </svg>
 
@@ -107,8 +107,8 @@ export const SafarRentLogo: React.FC<SafarRentLogoProps> = ({
                 fontSize: 9,
                 fontWeight: 800,
                 letterSpacing: '0.06em',
-                color: isLight ? '#ffb84f' : 'var(--sr-emerald)',
-                background: 'var(--sr-emerald-soft)',
+                color: isLight ? '#34D399' : '#059669',
+                background: 'rgba(16, 185, 129, 0.14)',
                 border: '1px solid rgba(16, 185, 129, 0.4)',
                 padding: '2px 6px',
                 borderRadius: 999,
@@ -127,7 +127,7 @@ export const SafarRentLogo: React.FC<SafarRentLogoProps> = ({
               fontSize: 8.5 * current.textScale,
               fontWeight: 800,
               letterSpacing: '0.08em',
-              color: isLight ? '#ffb84f' : 'var(--sr-emerald)',
+              color: isLight ? '#34D399' : '#059669',
               textTransform: 'uppercase',
               fontFamily: "'Plus Jakarta Sans', sans-serif"
             }}
