@@ -2,11 +2,15 @@
   position: fixed;
   z-index: 1500;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
-  padding: clamp(22px, 5vw, 56px) clamp(20px, 7vw, 90px) 28px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(16px, 3.2vh, 44px) clamp(20px, 7vw, 90px) clamp(18px, 3.5vh, 32px);
   color: #f5f5f7;
   background: #0f0f10;
   isolation: isolate;
@@ -34,13 +38,13 @@
   cursor: pointer;
   backdrop-filter: blur(12px);
 }
-.sr-onboarding-copy { max-width: 680px; margin: auto 0; padding: 45px 0; }
+.sr-onboarding-copy { max-width: 680px; margin: auto 0; padding: clamp(12px, 2.5vh, 32px) 0; }
 .sr-onboarding-kicker { color: #e3c45b; font-size: 11px; font-weight: 800; letter-spacing: .2em; }
-.sr-onboarding-copy h1 { max-width: 650px; margin: 16px 0; font-size: clamp(42px, 7.2vw, 88px); line-height: .99; letter-spacing: -.065em; font-weight: 750; text-wrap: balance; }
-.sr-onboarding-copy p { max-width: 490px; margin: 0; color: rgba(245,245,247,.76); font-size: clamp(15px, 1.6vw, 19px); line-height: 1.7; }
-.sr-onboarding-controls { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 650px; }
-.sr-onboarding-controls .MuiButton-root { min-width: 210px; min-height: 54px; display: flex; gap: 24px; border: 1px solid rgba(255,226,133,.45); border-radius: 15px; color: #171512; background: linear-gradient(135deg,#f0d477,#c6a02f); font-weight: 800; text-transform: none; box-shadow: 0 12px 36px rgba(0,0,0,.32); }
-.sr-onboarding-controls .MuiButton-root:hover { background: linear-gradient(135deg,#f7df8b,#d4af37); }
+.sr-onboarding-copy h1 { max-width: 650px; margin: clamp(8px, 1.6vh, 16px) 0; font-size: clamp(32px, min(6.2vw, 7.5vh), 76px); line-height: 1.02; letter-spacing: -.055em; font-weight: 750; text-wrap: balance; }
+.sr-onboarding-copy p { max-width: 490px; margin: 0; color: rgba(245,245,247,.76); font-size: clamp(14px, min(1.5vw, 2.2vh), 18px); line-height: 1.55; }
+.sr-onboarding-controls { flex-shrink: 0; position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 650px; padding-top: 8px; }
+.sr-onboarding-controls .MuiButton-root { min-width: 196px; min-height: 48px; display: flex; gap: 20px; border: 1px solid rgba(255,226,133,.45); border-radius: 15px; color: #171512 !important; background: linear-gradient(135deg,#f0d477,#c6a02f) !important; font-weight: 800; text-transform: none; box-shadow: 0 12px 36px rgba(0,0,0,.32); }
+.sr-onboarding-controls .MuiButton-root:hover { background: linear-gradient(135deg,#f7df8b,#d4af37) !important; }
 .sr-onboarding-dots { display: flex; gap: 8px; }
 .sr-onboarding-dots span { width: 7px; height: 7px; border-radius: 50px; background: rgba(245,245,247,.45); transition: width .2s, background .2s; }
 .sr-onboarding-dots span.active { width: 28px; background: #d4af37; }
