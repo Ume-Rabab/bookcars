@@ -99,7 +99,9 @@ const Maintenance = () => {
   }, [])
 
   const loadReview = useCallback(async () => {
-    if (!isAdmin) return
+    if (!isAdmin) {
+return
+}
     try {
       setReviewQueue(await MaintenanceService.getReviewQueue())
     } catch (err) {
@@ -121,7 +123,9 @@ const Maintenance = () => {
   }, [loadHistory])
 
   const rows = useMemo(() => {
-    if (!dashboard) return []
+    if (!dashboard) {
+return []
+}
     return filter === 'ALL' ? dashboard.rows : dashboard.rows.filter((row) => row.maintenance.status === filter)
   }, [dashboard, filter])
 
@@ -133,7 +137,9 @@ const Maintenance = () => {
   }
 
   const submitOdometer = async () => {
-    if (!selected || !odometer) return
+    if (!selected || !odometer) {
+return
+}
     try {
       await MaintenanceService.setOdometer(selected, Number(odometer), overrideReason || undefined)
       setMessage('Odometer updated.')
@@ -193,7 +199,9 @@ const Maintenance = () => {
   }
 
   const saveSettings = async () => {
-    if (!settings) return
+    if (!settings) {
+return
+}
     try {
       setSettings(await MaintenanceService.updateSettings(settings))
       setMessage('Planning defaults saved.')
@@ -204,12 +212,16 @@ const Maintenance = () => {
   }
 
   const verify = async (recordId: string, status: bookcarsTypes.MaintenanceVerificationStatus, carId?: string) => {
-    if (!carId) return
+    if (!carId) {
+return
+}
     try {
       await MaintenanceService.verifyRecord(carId, recordId, status)
       setMessage(`Record ${status.toLowerCase()}.`)
       await loadReview()
-      if (selected === carId) await loadHistory(carId)
+      if (selected === carId) {
+await loadHistory(carId)
+}
     } catch (err) {
       helper.error(err)
     }
@@ -307,7 +319,9 @@ const Maintenance = () => {
                         )}
                       </TableCell>
                       <TableCell align="right">
-                        <Button size="small" onClick={() => { setTab(1); void selectVehicle(row._id) }}>Manage</Button>
+                        <Button size="small" onClick={() => {
+ setTab(1); void selectVehicle(row._id) 
+}}>Manage</Button>
                       </TableCell>
                     </TableRow>
                   ))}

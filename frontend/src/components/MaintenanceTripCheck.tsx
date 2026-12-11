@@ -49,7 +49,9 @@ const MaintenanceTripCheck = ({ carId, from, to, onEvaluation, onDistanceChange 
       }
     }
     void run()
-    return () => { active = false }
+    return () => {
+ active = false 
+}
   }, [carId, from, to, distance]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleDistance = (value: string) => {

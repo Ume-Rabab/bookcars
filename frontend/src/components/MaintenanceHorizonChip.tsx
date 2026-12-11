@@ -29,7 +29,9 @@ const tones: Record<bookcarsTypes.MaintenanceHorizonStatus, string> = {
 const formatKm = (value: number) => Math.round(value).toLocaleString('en-US')
 
 const formatDate = (value: Date | string | null | undefined) => {
-  if (!value) return ''
+  if (!value) {
+return ''
+}
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }

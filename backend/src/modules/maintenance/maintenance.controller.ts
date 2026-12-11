@@ -40,7 +40,9 @@ const loadManageableCar = async (req: Request, res: Response) => {
 }
 
 const readOdometer = (value: unknown): number | null => {
-  if (value === null || value === undefined || value === '') return null
+  if (value === null || value === undefined || value === '') {
+return null
+}
   const parsed = Number(value)
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : null
 }
@@ -88,7 +90,9 @@ export const getVehicleMaintenance = async (req: Request, res: Response) => {
 /** POST /api/cars/:id/maintenance — append a service record (supplier/admin). */
 export const createRecord = async (req: Request, res: Response) => {
   const car = await loadManageableCar(req, res)
-  if (!car) return
+  if (!car) {
+return
+}
 
   const body = req.body as Partial<bookcarsTypes.Maintenance>
   const odometerAtServiceKm = readOdometer(body.odometerAtServiceKm)
@@ -136,8 +140,12 @@ export const createRecord = async (req: Request, res: Response) => {
   if (body.status === 'completed' || !body.status) {
     car.lastServiceOdometerKm = odometerAtServiceKm
     car.lastServiceDate = serviceDate
-    if (record.nextServiceDueOdometerKm) car.nextServiceDueOdometerKm = record.nextServiceDueOdometerKm
-    if (record.nextServiceDueDate) car.nextServiceDueDate = record.nextServiceDueDate
+    if (record.nextServiceDueOdometerKm) {
+car.nextServiceDueOdometerKm = record.nextServiceDueOdometerKm
+}
+    if (record.nextServiceDueDate) {
+car.nextServiceDueDate = record.nextServiceDueDate
+}
     if (odometerAtServiceKm > (car.currentOdometerKm ?? 0)) {
       car.currentOdometerKm = odometerAtServiceKm
       car.odometerUpdatedAt = now
@@ -153,7 +161,9 @@ export const createRecord = async (req: Request, res: Response) => {
 /** PATCH /api/cars/:id/maintenance/:recordId — edit / verify an existing record. */
 export const updateRecord = async (req: Request, res: Response) => {
   const car = await loadManageableCar(req, res)
-  if (!car) return
+  if (!car) {
+return
+}
 
   const recordId = String(req.params.recordId || '')
   if (!helper.isValidObjectId(recordId)) {
@@ -197,7 +207,9 @@ export const updateRecord = async (req: Request, res: Response) => {
 /** POST /api/cars/:id/maintenance/complete — close an in-progress service. */
 export const completeService = async (req: Request, res: Response) => {
   const car = await loadManageableCar(req, res)
-  if (!car) return
+  if (!car) {
+return
+}
 
   const odometerAtServiceKm = readOdometer(req.body?.odometerAtServiceKm)
   if (odometerAtServiceKm === null) {
@@ -254,8 +266,12 @@ export const completeService = async (req: Request, res: Response) => {
   // History stays append-only: earlier records are never overwritten.
   car.lastServiceOdometerKm = odometerAtServiceKm
   car.lastServiceDate = now
-  if (next.nextServiceDueOdometerKm) car.nextServiceDueOdometerKm = next.nextServiceDueOdometerKm
-  if (next.nextServiceDueDate) car.nextServiceDueDate = next.nextServiceDueDate
+  if (next.nextServiceDueOdometerKm) {
+car.nextServiceDueOdometerKm = next.nextServiceDueOdometerKm
+}
+  if (next.nextServiceDueDate) {
+car.nextServiceDueDate = next.nextServiceDueDate
+}
   car.currentOdometerKm = odometerAtServiceKm
   car.odometerUpdatedAt = now
   car.odometerUpdatedBy = new mongoose.Types.ObjectId(req.user!._id)
@@ -452,7 +468,9 @@ export const listServiceRequests = async (req: Request, res: Response) => {
 /** POST /api/cars/:id/odometer — supplier/admin odometer entry. */
 export const setOdometer = async (req: Request, res: Response) => {
   const car = await loadManageableCar(req, res)
-  if (!car) return
+  if (!car) {
+return
+}
   const odometerKm = readOdometer(req.body?.odometerKm)
   if (odometerKm === null) {
     res.status(400).json({ message: 'A valid odometer reading is required.' })

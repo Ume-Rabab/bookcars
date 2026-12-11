@@ -43,10 +43,18 @@ export const saveSettings = async (
   userId?: string,
 ): Promise<bookcarsTypes.MaintenanceSettings> => {
   const update: Record<string, unknown> = {}
-  if (Number.isFinite(Number(patch.dueSoonKm))) update.dueSoonKm = Number(patch.dueSoonKm)
-  if (Number.isFinite(Number(patch.dueSoonDays))) update.dueSoonDays = Number(patch.dueSoonDays)
-  if (Number.isFinite(Number(patch.tripReservePercent))) update.tripReservePercent = Number(patch.tripReservePercent)
-  if (userId && mongoose.isValidObjectId(userId)) update.updatedBy = new mongoose.Types.ObjectId(userId)
+  if (Number.isFinite(Number(patch.dueSoonKm))) {
+update.dueSoonKm = Number(patch.dueSoonKm)
+}
+  if (Number.isFinite(Number(patch.dueSoonDays))) {
+update.dueSoonDays = Number(patch.dueSoonDays)
+}
+  if (Number.isFinite(Number(patch.tripReservePercent))) {
+update.tripReservePercent = Number(patch.tripReservePercent)
+}
+  if (userId && mongoose.isValidObjectId(userId)) {
+update.updatedBy = new mongoose.Types.ObjectId(userId)
+}
 
   const settings = await MaintenanceSettings.findOneAndUpdate(
     {},
