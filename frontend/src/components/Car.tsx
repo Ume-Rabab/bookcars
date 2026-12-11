@@ -28,6 +28,7 @@ import * as helper from '@/utils/helper'
 import { strings as commonStrings } from '@/lang/common'
 import { strings } from '@/lang/cars'
 import Badge from '@/components/Badge'
+import MaintenanceHorizonChip from '@/components/MaintenanceHorizonChip'
 import * as UserService from '@/services/UserService'
 import * as PaymentService from '@/services/PaymentService'
 import { carPhoto } from '@/config/carImages'
@@ -292,6 +293,8 @@ const Car = ({
               </div>
             )}
           </div>
+
+          <MaintenanceHorizonChip maintenance={car.maintenance} />
 
           <ul className="car-info-list car-spec-chips">
             <li className="spec-chip">

@@ -24,6 +24,8 @@ const handoverSchema = new Schema({
   damageNotes: { type: String, maxlength: 2000 },
   scheduledAt: { type: Date },
   completedAt: { type: Date },
+  /** SafarRent v2 review flags, e.g. ODOMETER_ANOMALY. */
+  flags: [{ type: String }],
 }, { timestamps: true, strict: true, collection: 'Handover' })
 
 handoverSchema.index({ booking: 1, status: 1 })

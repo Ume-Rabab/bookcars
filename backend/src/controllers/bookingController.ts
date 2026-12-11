@@ -25,6 +25,7 @@ import * as logger from '../utils/logger'
 import { resolveLocationTranslation } from '../utils/locationHelper'
 import * as env from '../config/env.config'
 import { BookingConflictError, saveBookingWithAvailability, saveBookingsWithAvailability } from '../utils/bookingReservationHelper'
+import { evaluateCarTrip } from '../modules/maintenance/maintenance.service'
 import stripeAPI from '../payment/stripe'
 import { BOOKING_RESERVATION_STATUSES } from '../utils/bookingReservationHelper'
 
@@ -442,6 +443,42 @@ export const checkout = async (req: Request, res: Response) => {
       return
     }
 
+    // SafarRent v2 — trip-bound maintenance enforcement.
+    // Deterministic backend decision: the customer cannot book a vehicle that is
+    // overdue for service, and a trip that would cross the next service threshold
+    // is returned as a conflict instead of being silently confirmed.
+    const rawPlannedDistance = (bookingInput as { plannedDistanceKm?: unknown }).plannedDistanceKm
+      ?? (body as unknown as { plannedDistanceKm?: unknown }).plannedDistanceKm
+    const plannedTripDistanceKm = rawPlannedDistance === null || rawPlannedDistance === undefined || rawPlannedDistance === ''
+      ? null
+      : Number(rawPlannedDistance)
+    const { evaluation: maintenanceEvaluation } = await evaluateCarTrip({
+      carId: carObj._id.toString(),
+      from: fromDate,
+      to: toDate,
+      plannedDistanceKm: plannedTripDistanceKm !== null && Number.isFinite(plannedTripDistanceKm) && plannedTripDistanceKm >= 0
+        ? plannedTripDistanceKm
+        : null,
+      distanceSource: bookcarsTypes.TripDistanceSource.CustomerEstimate,
+    })
+    if (maintenanceEvaluation && maintenanceEvaluation.result === 'BLOCKED') {
+      res.status(409).json({
+        code: 'MAINTENANCE_BLOCKED',
+        message: maintenanceEvaluation.message,
+        maintenance: maintenanceEvaluation,
+      })
+      return
+    }
+    if (maintenanceEvaluation && maintenanceEvaluation.result === 'CONFLICT') {
+      res.status(409).json({
+        code: 'MAINTENANCE_CONFLICT',
+        message: maintenanceEvaluation.message,
+        maintenance: maintenanceEvaluation,
+        options: ['PICK_ANOTHER_VEHICLE', 'REQUEST_SERVICE_BEFORE_PICKUP'],
+      })
+      return
+    }
+
     if (body.payLater !== undefined && typeof body.payLater !== 'boolean') {
       res.status(400).send('Invalid payment option')
       return
@@ -622,6 +659,10 @@ export const checkout = async (req: Request, res: Response) => {
       driver: (req.user ? user!._id.toString() : undefined) as any,
       rentalMode: bookingInput.rentalMode || bookcarsTypes.RentalMode.WithDriver,
       tripScope: bookingInput.tripScope || bookcarsTypes.TripScope.IntraCity,
+      plannedDistanceKm: plannedTripDistanceKm !== null && Number.isFinite(plannedTripDistanceKm) && plannedTripDistanceKm >= 0
+        ? plannedTripDistanceKm
+        : undefined,
+      plannedDistanceSource: bookcarsTypes.TripDistanceSource.CustomerEstimate,
     }
 
     let paymentIntentCustomerId: string | undefined

@@ -168,6 +168,12 @@ const bookingSchema = new Schema<env.Booking>(
       currency: { type: String, required: true },
       createdAt: { type: Date, required: true },
     }],
+    // SafarRent v2 — planned itinerary distance for the maintenance trip check.
+    plannedDistanceKm: { type: Number, min: 0 },
+    plannedDistanceSource: {
+      type: String,
+      enum: Object.values(bookcarsTypes.TripDistanceSource),
+    },
     expireAt: {
       //
       // Bookings created from checkout with Stripe are temporary and

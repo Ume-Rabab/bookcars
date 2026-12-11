@@ -10,6 +10,7 @@ import Booking from '../models/Booking'
 import Car from '../models/Car'
 import i18n from '../lang/i18n'
 import * as env from '../config/env.config'
+import { attachMaintenanceSummaries } from '../modules/maintenance/maintenance.service'
 import * as helper from '../utils/helper'
 import * as logger from '../utils/logger'
 import { BOOKING_RESERVATION_STATUSES } from '../utils/bookingReservationHelper'
@@ -733,7 +734,8 @@ export const getCar = async (req: Request, res: Response) => {
         location.name = location.values.filter((value) => value.language === language)[0].value
       }
 
-      res.json(car)
+      const [withMaintenance] = await attachMaintenanceSummaries([car])
+      res.json(withMaintenance)
       return
     }
     logger.error('[car.getCar] Car not found:', id)
@@ -1432,6 +1434,10 @@ export const getFrontendCars = async (req: Request, res: Response) => {
         fallbackData[0].resultData = fallbackData[0].resultData.map((car: any) => ({ ...car, hubDeliveryBadge }))
         data = fallbackData
       }
+    }
+
+    if (Array.isArray(data) && Array.isArray(data[0]?.resultData) && data[0].resultData.length > 0) {
+      data[0].resultData = await attachMaintenanceSummaries(data[0].resultData)
     }
 
     res.json(data)

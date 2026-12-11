@@ -21,6 +21,7 @@
     "script:db": "npm run build && node dist/scripts/db.js",
     "seed:dev": "npm run build && node dist/scripts/seed-dev.js",
     "seed:fyp-demo": "node seed-pakistan-operations.cjs",
+    "seed:demo": "node scripts/seed-demo-maintenance.cjs",
     "clean:dev": "npm run build && node dist/scripts/clean-dev.js"
   },
   "keywords": [],

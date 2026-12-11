@@ -8,6 +8,8 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { nanoid } from 'nanoid'
 import * as env from '../config/env.config'
+import { updateCarOdometer } from '../modules/maintenance/maintenance.service'
+import { checkReturnAnomaly } from '../modules/maintenance/maintenance.logic'
 
 export const upsert = async (req: Request, res: Response) => {
   const body = req.body as Record<string, unknown>
@@ -16,7 +18,7 @@ export const upsert = async (req: Request, res: Response) => {
     res.status(400).json({ message: 'A valid booking is required' })
     return
   }
-  const booking = await Booking.findById(bookingId).select('car driver supplier')
+  const booking = await Booking.findById(bookingId).select('car driver supplier plannedDistanceKm')
   if (!booking) {
     res.status(404).json({ message: 'Booking not found' })
     return
@@ -36,6 +38,14 @@ export const upsert = async (req: Request, res: Response) => {
       || !body.checklistAtReturn
       || !body.supplierSignature) {
       res.status(400).json({ message: 'Completed handover requires odometers, fuel levels, both checklists, and supplier signature' })
+      return
+    }
+    // Every pickup and return needs at least one evidence photo (the dashboard /
+    // odometer shot). Readings without evidence are not accepted.
+    const pickupPhotoCount = Array.isArray(body.pickupPhotos) ? body.pickupPhotos.length : 0
+    const returnPhotoCount = Array.isArray(body.returnPhotos) ? body.returnPhotos.length : 0
+    if (pickupPhotoCount === 0 || returnPhotoCount === 0) {
+      res.status(400).json({ message: 'A dashboard/odometer photo is required for both pickup and return' })
       return
     }
   }
@@ -63,6 +73,53 @@ export const upsert = async (req: Request, res: Response) => {
     },
     { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true },
   )
+
+  // SafarRent v2 — handover readings feed the vehicle odometer, which drives the
+  // maintenance horizon. Readings are monotonic; an admin override needs a reason.
+  const flags: string[] = []
+  if (typeof body.odometerAtPickup === 'number') {
+    const pickup = await updateCarOdometer({
+      carId: booking.car.toString(),
+      odometerKm: body.odometerAtPickup,
+      source: bookcarsTypes.OdometerSource.HandoverPickup,
+      userId: req.user._id,
+      overrideReason: typeof body.overrideReason === 'string' ? body.overrideReason : undefined,
+      isAdmin: req.user.type === bookcarsTypes.UserType.Admin,
+    })
+    if (!pickup.ok) {
+      res.status(400).json({ code: pickup.code, message: pickup.message })
+      return
+    }
+  }
+  if (typeof body.odometerAtReturn === 'number') {
+    const returned = await updateCarOdometer({
+      carId: booking.car.toString(),
+      odometerKm: body.odometerAtReturn,
+      source: bookcarsTypes.OdometerSource.HandoverReturn,
+      userId: req.user._id,
+      overrideReason: typeof body.overrideReason === 'string' ? body.overrideReason : undefined,
+      isAdmin: req.user.type === bookcarsTypes.UserType.Admin,
+    })
+    if (!returned.ok) {
+      res.status(400).json({ code: returned.code, message: returned.message })
+      return
+    }
+    if (typeof body.odometerAtPickup === 'number') {
+      const anomaly = checkReturnAnomaly({
+        pickupOdometerKm: body.odometerAtPickup,
+        returnOdometerKm: body.odometerAtReturn,
+        plannedDistanceKm: booking.plannedDistanceKm ?? null,
+      })
+      if (anomaly.anomaly) {
+        flags.push('ODOMETER_ANOMALY')
+      }
+    }
+  }
+  if (flags.length) {
+    handover.flags = flags
+    await handover.save()
+  }
+
   res.status(201).json(handover)
 }
 
