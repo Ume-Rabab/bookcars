@@ -241,6 +241,33 @@ const carSchema = new Schema<env.Car>(
       default: 0,
       select: false,
     },
+
+    // --------- SafarRent v2: maintenance horizon and trip-fit attributes ---------
+    currentOdometerKm: { type: Number, min: 0 },
+    odometerUpdatedAt: { type: Date },
+    odometerUpdatedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    odometerSource: {
+      type: String,
+      enum: Object.values(bookcarsTypes.OdometerSource),
+    },
+    lastServiceOdometerKm: { type: Number, min: 0 },
+    lastServiceDate: { type: Date },
+    nextServiceDueOdometerKm: { type: Number, min: 0 },
+    nextServiceDueDate: { type: Date },
+    serviceIntervalKm: { type: Number, min: 0 },
+    serviceIntervalDays: { type: Number, min: 0 },
+    maintenanceStatus: {
+      type: String,
+      enum: ['OK', 'DUE_SOON', 'OVERDUE', 'MISSING_DATA', 'IN_PROGRESS'],
+      index: true,
+    },
+    is4x4: { type: Boolean, default: false },
+    groundClearanceMm: { type: Number, min: 0 },
+    passengerCapacity: { type: Number, min: 0 },
+    luggageCapacity: { type: Number, min: 0 },
+    isDemo: { type: Boolean, default: false, index: true },
+    floorPricePerDay: { type: Number, min: 0 },
+    autoAcceptPricePerDay: { type: Number, min: 0 },
   },
   {
     timestamps: true,
@@ -263,6 +290,7 @@ carSchema.index({ range: 1 })
 carSchema.index({ multimedia: 1 })
 carSchema.index({ dailyPrice: 1, _id: 1 })
 carSchema.index({ dateBasedPrices: 1 })
+carSchema.index({ maintenanceStatus: 1, nextServiceDueDate: 1 })
 carSchema.index(
   { name: 'text' },
   {

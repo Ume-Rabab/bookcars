@@ -28,6 +28,7 @@ import operationsDashboardRoutes from './routes/operationsDashboardRoutes'
 import demoPaymentRoutes from './routes/demoPaymentRoutes'
 import kycRoutes from './routes/kycRoutes'
 import handoverRoutes from './routes/handoverRoutes'
+import maintenanceModuleRoutes from './modules/maintenance/maintenance.routes'
 import * as helper from './utils/helper'
 
 const app = express()
@@ -122,6 +123,7 @@ app.get('/', (_req, res) => {
 </html>`)
 })
 
+app.use('/', maintenanceModuleRoutes)
 app.use('/', supplierRoutes)
 app.use('/', bookingRoutes)
 app.use('/', locationRoutes)

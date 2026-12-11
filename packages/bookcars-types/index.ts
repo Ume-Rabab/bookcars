@@ -171,6 +171,9 @@ export interface Booking {
   paymentState?: 'PENDING_PAYMENT' | 'PROCESSING' | 'CONFIRMED' | 'FAILED'
   transactionRef?: string
   handoverChecklist?: HandoverChecklist
+  /** SafarRent v2: planned itinerary distance used by the maintenance trip check. */
+  plannedDistanceKm?: number | null
+  plannedDistanceSource?: TripDistanceSource
 }
 
 export interface RentalPriceBreakdown {
@@ -687,6 +690,28 @@ export interface Car {
   trips: number
   co2?: number
   blockOnPay?: boolean
+
+  // SafarRent v2 — maintenance horizon and trip-fit attributes
+  currentOdometerKm?: number | null
+  odometerUpdatedAt?: Date | string | null
+  odometerUpdatedBy?: string | null
+  odometerSource?: OdometerSource | null
+  lastServiceOdometerKm?: number | null
+  lastServiceDate?: Date | string | null
+  nextServiceDueOdometerKm?: number | null
+  nextServiceDueDate?: Date | string | null
+  serviceIntervalKm?: number | null
+  serviceIntervalDays?: number | null
+  maintenanceStatus?: MaintenanceHorizonStatus | null
+  maintenance?: MaintenanceHorizon
+  is4x4?: boolean
+  groundClearanceMm?: number | null
+  passengerCapacity?: number | null
+  luggageCapacity?: number | null
+  isDemo?: boolean
+  floorPricePerDay?: number | null
+  autoAcceptPricePerDay?: number | null
+
   [propKey: string]: any
 }
 
@@ -866,8 +891,198 @@ export interface Maintenance {
   mileage?: number
   cost?: number
   notes?: string
+  /** SafarRent v2: append-only service history fields. */
+  serviceType?: MaintenanceServiceType
+  odometerAtServiceKm?: number
+  invoiceUrl?: string
+  nextServiceDueOdometerKm?: number
+  nextServiceDueDate?: Date
+  verificationStatus?: MaintenanceVerificationStatus
+  verifiedBy?: string
+  createdBy?: string
+  isDemo?: boolean
   createdAt?: Date
   updatedAt?: Date
+}
+
+//
+// SafarRent v2 — Smart Maintenance Horizon, TripFit and condition ledger
+//
+
+/** Where a vehicle odometer reading came from. */
+export enum OdometerSource {
+  SupplierEntry = 'SUPPLIER_ENTRY',
+  HandoverPickup = 'HANDOVER_PICKUP',
+  HandoverReturn = 'HANDOVER_RETURN',
+  AdminVerified = 'ADMIN_VERIFIED',
+}
+
+/** Scheduled-service categories kept in the append-only maintenance history. */
+export enum MaintenanceServiceType {
+  EngineOil = 'ENGINE_OIL',
+  OilFilter = 'OIL_FILTER',
+  AirFilter = 'AIR_FILTER',
+  Brakes = 'BRAKES',
+  Tyres = 'TYRES',
+  Battery = 'BATTERY',
+  Coolant = 'COOLANT',
+  GeneralInspection = 'GENERAL_INSPECTION',
+  Other = 'OTHER',
+}
+
+export enum MaintenanceVerificationStatus {
+  Pending = 'PENDING',
+  Verified = 'VERIFIED',
+  Rejected = 'REJECTED',
+}
+
+/** Computed service horizon for one vehicle (deterministic, backend only). */
+export type MaintenanceHorizonStatus = 'OK' | 'DUE_SOON' | 'OVERDUE' | 'MISSING_DATA' | 'IN_PROGRESS'
+
+/** Trip-bound maintenance outcome. */
+export type TripMaintenanceResult = 'FITS' | 'CAUTION' | 'CONFLICT' | 'BLOCKED' | 'UNVERIFIED'
+
+/** Which distance the trip check used. */
+export enum TripDistanceSource {
+  RouteProfile = 'ROUTE_PROFILE',
+  CustomerEstimate = 'CUSTOMER_ESTIMATE',
+  AiEstimate = 'AI_ESTIMATE',
+}
+
+/** Admin-configurable SafarRent planning defaults (not manufacturer rules). */
+export interface MaintenanceSettings {
+  dueSoonKm: number
+  dueSoonDays: number
+  tripReservePercent: number
+  updatedBy?: string
+  updatedAt?: Date
+}
+
+export interface MaintenanceHorizon {
+  status: MaintenanceHorizonStatus
+  currentOdometerKm: number | null
+  projectedOdometerKm: number | null
+  nextServiceDueOdometerKm: number | null
+  nextServiceDueDate: Date | string | null
+  remainingKm: number | null
+  daysUntilService: number | null
+  odometerUpdatedAt?: Date | string | null
+  odometerUpdatedBy?: string | null
+  odometerSource?: OdometerSource | null
+  updatedAt?: Date | string | null
+  isDemo?: boolean
+}
+
+export interface MaintenanceTripEvaluation {
+  result: TripMaintenanceResult
+  horizon: MaintenanceHorizon
+  plannedTripDistanceKm: number | null
+  distanceSource?: TripDistanceSource | null
+  tripKmWithReserve: number | null
+  horizonAfterTripKm: number | null
+  dateConflict: boolean
+  message: string
+}
+
+export interface EvaluateTripPayload {
+  carId: string
+  from: string | Date
+  to: string | Date
+  plannedDistanceKm?: number | null
+  distanceSource?: TripDistanceSource
+}
+
+/** Supplier action requested by a customer to service a car before pickup. */
+export interface MaintenanceRequest {
+  _id?: string
+  car: string
+  booking?: string
+  customer?: string
+  supplier: string
+  status: 'PENDING' | 'APPROVED' | 'DECLINED'
+  reason?: string
+  decidedBy?: string
+  decidedAt?: Date
+  decisionNote?: string
+  isDemo?: boolean
+  createdAt?: Date
+  updatedAt?: Date
+}
+
+export interface RouteSeasonalWindow {
+  fromMonthDay: string
+  toMonthDay: string
+  status: 'OPEN' | 'RESTRICTED' | 'CLOSED'
+  note?: string
+}
+
+/** Admin-configured route intelligence profile (no scraping, no live data). */
+export interface RouteProfile {
+  _id?: string
+  name: string
+  aliases: string[]
+  typicalDistanceKmFromHub: Array<{ hub: string, distanceKm: number }>
+  requires4x4: boolean
+  minGroundClearanceMm?: number | null
+  selfDriveAllowed: boolean
+  seasonalWindows: RouteSeasonalWindow[]
+  lastReviewedAt?: Date
+  reviewedBy?: string
+  isDemo?: boolean
+}
+
+export interface RouteAdvisory {
+  _id?: string
+  routeProfile: string
+  status: 'OPEN' | 'RESTRICTED' | 'CLOSED'
+  reason: string
+  sourceName: string
+  sourceUrl?: string
+  issuedAt: Date
+  expiresAt?: Date
+  enteredBy: string
+  isDemo?: boolean
+}
+
+export type TripTerrainCategory = 'CITY' | 'HIGHWAY' | 'NORTHERN_MOUNTAINS' | 'DESERT'
+
+export interface TripFitRequest {
+  from?: string | Date
+  to?: string | Date
+  destination?: string
+  routeProfile?: string
+  plannedDistanceKm?: number | null
+  passengerCount?: number
+  luggageCount?: number
+  terrainCategory?: TripTerrainCategory
+  rentalMode?: RentalMode
+  carIds?: string[]
+}
+
+export interface TripFitVehicleResult {
+  car: Car
+  score: number
+  eligible: boolean
+  breakdown: Array<{ criterion: string, points: number, maxPoints: number, note: string }>
+  reasons: string[]
+  blockers: string[]
+  unverified: string[]
+  maintenance: MaintenanceTripEvaluation | null
+}
+
+export interface TripFitResponse {
+  bestOverall: TripFitVehicleResult | null
+  mostEconomical: TripFitVehicleResult | null
+  bestForNorthernTerrain: TripFitVehicleResult | null
+  ranked: TripFitVehicleResult[]
+  unsuitable: TripFitVehicleResult[]
+}
+
+export type DriverEligibilityStatus = 'ELIGIBLE' | 'NEEDS_REVIEW' | 'NOT_ELIGIBLE'
+
+export interface DriverEligibility {
+  status: DriverEligibilityStatus
+  reasons: string[]
 }
 
 export type VehicleDocumentType = 'registration' | 'insurance' | 'token_tax' | 'fitness_certificate' | 'driver_license'

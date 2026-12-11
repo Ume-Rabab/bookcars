@@ -1,0 +1,81 @@
+/* Maintenance horizon chip + bar — green = OK, amber = due soon, red = overdue,
+   grey = missing/unverified. Matches the SafarRent emerald design system. */
+.mh-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 2px;
+}
+
+.mh-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.mh-ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.mh-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.mh-bad { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+.mh-muted { background: #f3f4f6; color: #4b5563; border-color: #e5e7eb; }
+
+.mh-demo {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: #6b7280;
+  border: 1px dashed #9ca3af;
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+.mh-bar {
+  position: relative;
+  flex: 1 1 100%;
+  height: 18px;
+  border-radius: 6px;
+  background: #eef2f1;
+  overflow: hidden;
+  min-width: 140px;
+}
+
+.mh-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  opacity: .35;
+}
+
+.mh-bar-ok .mh-bar-fill { background: #059669; }
+.mh-bar-warn .mh-bar-fill { background: #d97706; }
+.mh-bar-bad .mh-bar-fill { background: #dc2626; }
+.mh-bar-muted .mh-bar-fill { background: #9ca3af; }
+
+.mh-bar-text {
+  position: relative;
+  display: block;
+  padding: 0 8px;
+  font-size: 10.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mh-date {
+  flex: 1 1 100%;
+  font-size: 10.5px;
+  color: #6b7280;
+}
+
+@media (max-width: 600px) {
+  .mh-bar-text { font-size: 10px; }
+}

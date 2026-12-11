@@ -29,6 +29,26 @@ const maintenanceSchema = new Schema<env.Maintenance>(
     mileage: { type: Number, min: 0 },
     cost: { type: Number, min: 0 },
     notes: { type: String, maxlength: 2000 },
+
+    // --------- SafarRent v2: append-only service history ---------
+    serviceType: {
+      type: String,
+      enum: Object.values(bookcarsTypes.MaintenanceServiceType),
+      index: true,
+    },
+    odometerAtServiceKm: { type: Number, min: 0 },
+    invoiceUrl: { type: String, maxlength: 2000 },
+    nextServiceDueOdometerKm: { type: Number, min: 0 },
+    nextServiceDueDate: { type: Date },
+    verificationStatus: {
+      type: String,
+      enum: Object.values(bookcarsTypes.MaintenanceVerificationStatus),
+      default: bookcarsTypes.MaintenanceVerificationStatus.Pending,
+      index: true,
+    },
+    verifiedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    createdBy: { type: Schema.Types.ObjectId, ref: 'User' },
+    isDemo: { type: Boolean, default: false, index: true },
   },
   { timestamps: true, strict: true, collection: 'Maintenance' },
 )

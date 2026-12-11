@@ -738,6 +738,8 @@ export interface Booking extends Document {
   paymentState?: 'PENDING_PAYMENT' | 'PROCESSING' | 'CONFIRMED' | 'FAILED'
   transactionRef?: string
   handoverChecklist?: bookcarsTypes.HandoverChecklist
+  plannedDistanceKm?: number | null
+  plannedDistanceSource?: bookcarsTypes.TripDistanceSource
 }
 
 /**
@@ -823,6 +825,26 @@ export interface Car extends Document {
   co2?: number
   blockOnPay?: boolean
   bookingReservationVersion?: number
+
+  // SafarRent v2 — maintenance horizon and trip-fit attributes
+  currentOdometerKm?: number | null
+  odometerUpdatedAt?: Date | null
+  odometerUpdatedBy?: Types.ObjectId | null
+  odometerSource?: bookcarsTypes.OdometerSource | null
+  lastServiceOdometerKm?: number | null
+  lastServiceDate?: Date | null
+  nextServiceDueOdometerKm?: number | null
+  nextServiceDueDate?: Date | null
+  serviceIntervalKm?: number | null
+  serviceIntervalDays?: number | null
+  maintenanceStatus?: bookcarsTypes.MaintenanceHorizonStatus | null
+  is4x4?: boolean
+  groundClearanceMm?: number | null
+  passengerCapacity?: number | null
+  luggageCapacity?: number | null
+  isDemo?: boolean
+  floorPricePerDay?: number | null
+  autoAcceptPricePerDay?: number | null
 }
 
 /**
@@ -1030,6 +1052,72 @@ export interface Maintenance extends Document {
   mileage?: number
   cost?: number
   notes?: string
+  serviceType?: bookcarsTypes.MaintenanceServiceType
+  odometerAtServiceKm?: number
+  invoiceUrl?: string
+  nextServiceDueOdometerKm?: number
+  nextServiceDueDate?: Date
+  verificationStatus?: bookcarsTypes.MaintenanceVerificationStatus
+  verifiedBy?: Types.ObjectId
+  createdBy?: Types.ObjectId
+  isDemo?: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface MaintenanceSettings extends Document {
+  _id: Types.ObjectId
+  dueSoonKm: number
+  dueSoonDays: number
+  tripReservePercent: number
+  updatedBy?: Types.ObjectId
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface MaintenanceRequest extends Document {
+  _id: Types.ObjectId
+  car: Types.ObjectId
+  booking?: Types.ObjectId
+  customer?: Types.ObjectId
+  supplier: Types.ObjectId
+  status: 'PENDING' | 'APPROVED' | 'DECLINED'
+  reason?: string
+  decidedBy?: Types.ObjectId
+  decidedAt?: Date
+  decisionNote?: string
+  isDemo?: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface RouteProfile extends Document {
+  _id: Types.ObjectId
+  name: string
+  aliases: string[]
+  typicalDistanceKmFromHub: Array<{ hub: string, distanceKm: number }>
+  requires4x4: boolean
+  minGroundClearanceMm?: number | null
+  selfDriveAllowed: boolean
+  seasonalWindows: bookcarsTypes.RouteSeasonalWindow[]
+  lastReviewedAt?: Date
+  reviewedBy?: Types.ObjectId
+  isDemo?: boolean
+  createdAt: Date
+  updatedAt: Date
+}
+
+export interface RouteAdvisory extends Document {
+  _id: Types.ObjectId
+  routeProfile: Types.ObjectId
+  status: 'OPEN' | 'RESTRICTED' | 'CLOSED'
+  reason: string
+  sourceName: string
+  sourceUrl?: string
+  issuedAt: Date
+  expiresAt?: Date
+  enteredBy: Types.ObjectId
+  isDemo?: boolean
   createdAt: Date
   updatedAt: Date
 }

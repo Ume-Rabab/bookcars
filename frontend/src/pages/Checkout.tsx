@@ -60,6 +60,7 @@ import Map from '@/components/Map'
 import DriverLicense from '@/components/DriverLicense'
 import Progress from '@/components/Progress'
 import CheckoutStatus from '@/components/CheckoutStatus'
+import MaintenanceTripCheck from '@/components/MaintenanceTripCheck'
 import NoMatch from './NoMatch'
 import CheckoutOptions from '@/components/CheckoutOptions'
 import Footer from '@/components/Footer'
@@ -119,6 +120,8 @@ const Checkout = () => {
   const [rentalMode, setRentalMode] = useState<bookcarsTypes.RentalMode>(bookcarsTypes.RentalMode.WithDriver)
   const [tripScope, setTripScope] = useState<bookcarsTypes.TripScope>(bookcarsTypes.TripScope.IntraCity)
   const [quote, setQuote] = useState<BookingService.PakistanQuote>()
+  const [plannedDistanceKm, setPlannedDistanceKm] = useState<number | null>(null)
+  const [maintenanceEvaluation, setMaintenanceEvaluation] = useState<bookcarsTypes.MaintenanceTripEvaluation | null>(null)
   const [checkoutStep, setCheckoutStep] = useState(1)
 
   const birthDateRef = useRef<HTMLInputElement | null>(null)
@@ -249,6 +252,13 @@ return
 
       setPaymentFailed(false)
 
+      // Server-side maintenance enforcement is authoritative; this is a friendly
+      // pre-check so the customer is not sent to the payment step first.
+      if (maintenanceEvaluation && (maintenanceEvaluation.result === 'BLOCKED' || maintenanceEvaluation.result === 'CONFLICT')) {
+        helper.error(undefined, maintenanceEvaluation.message)
+        return
+      }
+
       let driver: bookcarsTypes.User | undefined
       let _additionalDriver: bookcarsTypes.AdditionalDriver | undefined
 
@@ -321,6 +331,8 @@ return
         fullInsurance: data.fullInsurance,
         additionalDriver,
         price: basePrice,
+        plannedDistanceKm: plannedDistanceKm ?? undefined,
+        plannedDistanceSource: plannedDistanceKm ? bookcarsTypes.TripDistanceSource.CustomerEstimate : undefined,
       }
 
       if (adRequired && additionalDriver && data.additionalDriverBirthDate) {
@@ -1143,6 +1155,14 @@ return
                         <div className="checkout-price-breakdown-total"><span>Total payable</span><strong>{bookcarsHelper.formatPrice(quote.totalPayablePKR, 'PKR', language)}</strong></div>
                       </div>
                     )}
+
+                    <MaintenanceTripCheck
+                      carId={car._id}
+                      from={from as Date}
+                      to={to as Date}
+                      onEvaluation={setMaintenanceEvaluation}
+                      onDistanceChange={setPlannedDistanceKm}
+                    />
 
                     {!onlinePaymentConfigured && !car.supplier.payLater && (
                       <Alert severity="info" sx={{ my: 2, color: '#f5f5f7', bgcolor: '#24211a', border: '1px solid rgba(212,175,55,.4)' }}>
